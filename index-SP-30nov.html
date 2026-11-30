@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tráfico del sitio público · 2 sep–30 nov 2026</title>
+  <meta name="description" content="En 90 días el sitio tuvo 500.961 vistas. El home y el flujo de contratación rinden entre semana, en horario laboral; vitrinear planes se reparte casi parejo todos los días.">
+  <meta name="theme-color" content="#f4f1ec">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%230f202b' width='32' height='32'/%3E%3Crect fill='%23ff585c' x='0' y='26' width='32' height='6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Overpass:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --slate: #0f202b;
+      --coral: #ff585c;
+      --coral-deep: #d2353f;
+      --aqua: #1aa9a4;
+      --purple: #6f5aa8;
+      --pink: #e06b8a;
+      --sky: #3b90c0;
+      --bg: #f4f1ec;
+      --paper: #fcfaf7;
+      --ink: #0f202b;
+      --muted: rgba(15, 32, 43, 0.62);
+      --faint: rgba(15, 32, 43, 0.42);
+      --line: rgba(15, 32, 43, 0.12);
+      --line-strong: rgba(15, 32, 43, 0.2);
+      --heat-empty: #efebe4;
+      --up: #1aa9a4;
+      --down: #d2353f;
+      --max: 72rem;
+      --pad: clamp(1.25rem, 4vw, 2.5rem);
+      --sticky: 3.25rem;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--sticky) + 1.25rem);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      font-family: "Noto Sans", system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+    a:hover { color: var(--coral-deep); }
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--coral);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--slate);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      z-index: 100;
+    }
+    .skip:focus { left: 0.75rem; top: 0.75rem; }
+
+    .wrap {
+      width: min(var(--max), 100%);
+      margin-inline: auto;
+      padding-inline: var(--pad);
+    }
+
+    /* —— Sticky nav —— */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 88%, white);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topnav-inner {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem 1.5rem;
+      min-height: var(--sticky);
+      padding-block: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .topnav-title {
+      font-family: Overpass, sans-serif;
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      color: var(--slate);
+      text-decoration: none;
+      flex: 0 0 auto;
+    }
+    .topnav-title:hover { color: var(--coral-deep); }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      font-size: 0.75rem;
+      line-height: 1.2;
+      color: var(--muted);
+      flex: 1 1 16rem;
+      padding-block: 0.15rem;
+    }
+    .toc a {
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--muted);
+    }
+    .toc a:hover { color: var(--slate); }
+
+    /* —— Hero —— */
+    .hero {
+      padding-top: clamp(2.75rem, 7vw, 5rem);
+      padding-bottom: clamp(2rem, 5vw, 3.25rem);
+    }
+    .hero-rule {
+      width: 2.5rem;
+      height: 2px;
+      background: var(--coral);
+      margin-bottom: 1.5rem;
+      border: 0;
+    }
+    h1 {
+      font-family: Overpass, sans-serif;
+      font-weight: 600;
+      font-size: clamp(2rem, 5.4vw, 3.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--slate);
+      max-width: 16ch;
+    }
+    .hero-period {
+      font-family: Overpass, sans-serif;
+      font-weight: 500;
+      font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+      letter-spacing: -0.02em;
+      color: var(--muted);
+      margin-top: 0.55rem;
+    }
+    .lede {
+      margin-top: 1.35rem;
+      max-width: 44rem;
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* —— Sections —— */
+    section {
+      padding-block: clamp(2.5rem, 6vw, 4.25rem);
+      border-top: 1px solid var(--line);
+      scroll-margin-top: calc(var(--sticky) + 0.75rem);
+    }
+    .sec-head {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.85rem 1.15rem;
+      align-items: baseline;
+      margin-bottom: 1.75rem;
+    }
+    .sec-index {
+      font-family: Overpass, sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--coral-deep);
+      padding-top: 0.35rem;
+    }
+    h2 {
+      font-family: Overpass, sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--slate);
+    }
+    .sec-caption {
+      grid-column: 2;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--faint);
+      max-width: 52rem;
+      margin-top: -0.35rem;
+    }
+    section .prose {
+      max-width: 46rem;
+      color: var(--ink);
+    }
+    section .prose + .prose { margin-top: 1rem; }
+    section .prose + .chart,
+    section .prose + .table-scroll,
+    section .callout + *,
+    section .segmented + *,
+    section .chart + *,
+    section .table-scroll + *,
+    section .grid + *,
+    section .props + *,
+    section .list + *,
+    section .steps,
+    section * + .prose { margin-top: 1.35rem; }
+    section .table-scroll + .table-scroll { margin-top: 1.75rem; }
+
+    /* —— Properties —— */
+    .props {
+      display: grid;
+      border-top: 1px solid var(--line);
+    }
+    .props div {
+      display: grid;
+      grid-template-columns: 11rem 1fr;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .props dt {
+      font-family: Overpass, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .props dd { font-size: 0.98rem; }
+
+    /* —— Tables —— */
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      min-width: 36rem;
+    }
+    th, td {
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th:first-child, td:first-child { padding-left: 0; }
+    th:last-child, td:last-child { padding-right: 0; }
+    td:first-child { overflow-wrap: anywhere; }
+    th {
+      font-family: Overpass, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--faint);
+      border-bottom: 1px solid var(--line-strong);
+      white-space: nowrap;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.emph { font-weight: 600; }
+    .delta-up { color: var(--up); }
+    .delta-down { color: var(--down); }
+
+    /* —— Callout —— */
+    .callout {
+      padding: 0.15rem 0 0.15rem 1.25rem;
+      border-left: 2px solid var(--coral);
+    }
+    .callout strong {
+      font-family: Overpass, sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .callout p { color: var(--ink); font-size: 0.98rem; }
+
+    /* —— Segmented —— */
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      padding: 3px;
+      gap: 2px;
+    }
+    .segmented button {
+      font-family: Overpass, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      padding: 0.4rem 0.9rem;
+      cursor: pointer;
+    }
+    .segmented button[aria-selected="true"] {
+      background: var(--slate);
+      color: #fff;
+    }
+
+    /* —— Heatmap —— */
+    .heatmap-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .heatmap {
+      display: grid;
+      gap: 3px;
+      min-width: 36rem;
+      font-size: 0.7rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .heatmap-sections { grid-template-columns: minmax(9.5rem, 1.4fr) repeat(7, 1fr); }
+    .heatmap-hours {
+      grid-template-columns: 2.2rem repeat(7, 1fr);
+      min-width: 28rem;
+    }
+    .heatmap .h-col,
+    .heatmap .h-row {
+      color: var(--faint);
+      font-family: Overpass, sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+    }
+    .heatmap .h-col { text-align: center; padding-bottom: 0.3rem; }
+    .heatmap .h-row {
+      display: flex;
+      align-items: center;
+      padding-right: 0.6rem;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      font-size: 0.72rem;
+    }
+    .heatmap-hours .h-row { justify-content: flex-end; padding-right: 0.4rem; }
+    .h-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.05rem;
+      background: var(--heat-empty);
+      color: var(--slate);
+      font-weight: 500;
+    }
+    .heatmap-hours .h-cell { min-height: 1.35rem; font-size: 0.62rem; }
+    .h-legend {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.72rem;
+      color: var(--faint);
+    }
+    .h-scale {
+      width: 6.5rem;
+      height: 0.4rem;
+      background: linear-gradient(90deg, var(--heat-empty), var(--coral));
+    }
+
+    /* —— Charts —— */
+    .chart {
+      width: 100%;
+    }
+    .chart svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.25rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .chart-legend i {
+      display: inline-block;
+      width: 0.9rem;
+      height: 2px;
+      margin-right: 0.4rem;
+      vertical-align: middle;
+      background: currentColor;
+    }
+    .chart-legend .swatch {
+      display: inline-block;
+      width: 0.6rem;
+      height: 0.6rem;
+      margin-right: 0.4rem;
+      vertical-align: -0.05rem;
+    }
+    .legend-dash i { background: transparent; border-top: 1.5px dashed var(--purple); width: 0.9rem; height: 0; }
+    .legend-coral { color: var(--coral-deep); }
+    .legend-coral i, .legend-coral .swatch { background: var(--coral); }
+    .legend-aqua .swatch { background: var(--aqua); }
+    .legend-purple .swatch { background: var(--purple); }
+    .legend-pink .swatch { background: var(--pink); }
+    .legend-sky .swatch { background: var(--sky); }
+
+    /* —— Grid —— */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem 2.5rem;
+      align-items: start;
+    }
+    .pie-block { display: flex; flex-direction: column; gap: 1rem; align-items: stretch; }
+    #chart-pie { display: flex; justify-content: center; }
+    .pie-legend { list-style: none; font-size: 0.88rem; }
+    .pie-legend li {
+      display: grid;
+      grid-template-columns: 0.6rem 1fr auto;
+      gap: 0.65rem;
+      align-items: center;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .pie-legend li:last-child { border-bottom: 0; }
+    .pie-legend .dot { width: 0.6rem; height: 0.6rem; }
+    .pie-legend .val { font-variant-numeric: tabular-nums; color: var(--muted); }
+
+    /* —— Lists —— */
+    .hypotheses { list-style: none; counter-reset: h; }
+    .hypotheses > li {
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: 0.9rem;
+      padding: 1.35rem 0;
+      border-top: 1px solid var(--line);
+      counter-increment: h;
+    }
+    .hypotheses > li:last-child { border-bottom: 1px solid var(--line); }
+    .hypotheses > li::before {
+      content: counter(h, decimal-leading-zero);
+      font-family: Overpass, sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      color: var(--coral-deep);
+      padding-top: 0.2rem;
+    }
+    .hypotheses .lead {
+      font-family: Overpass, sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+      margin-bottom: 0.45rem;
+    }
+    .hypotheses .support {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .hypotheses .support::before {
+      content: "Soporte: ";
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .steps { list-style: none; counter-reset: s; }
+    .steps > li {
+      display: grid;
+      grid-template-columns: 2.2rem 1fr;
+      gap: 0.9rem;
+      padding: 1.4rem 0;
+      border-top: 1px solid var(--line);
+      counter-increment: s;
+    }
+    .steps > li:last-child { border-bottom: 1px solid var(--line); }
+    .steps > li::before {
+      content: counter(s, decimal-leading-zero);
+      font-family: Overpass, sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--coral-deep);
+      padding-top: 0.15rem;
+    }
+    .steps h3 {
+      font-family: Overpass, sans-serif;
+      font-weight: 600;
+      font-size: 1.08rem;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.35rem;
+    }
+    .steps p { color: var(--muted); font-size: 0.98rem; }
+
+    /* —— Footer —— */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2rem 0 3.5rem;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--faint);
+    }
+
+    @media (max-width: 820px) {
+      .toc {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        mask-image: linear-gradient(90deg, #000 85%, transparent);
+        padding-block: 0.2rem;
+      }
+      .toc::-webkit-scrollbar { display: none; }
+      .topnav-inner { flex-wrap: nowrap; }
+      .grid { grid-template-columns: 1fr; gap: 1.75rem; }
+      .props div { grid-template-columns: 1fr; gap: 0.2rem; padding: 0.75rem 0; }
+      .sec-head { grid-template-columns: 1fr; gap: 0.25rem; }
+      .sec-index { padding-top: 0; }
+      .sec-caption { grid-column: 1; margin-top: 0.35rem; }
+      .heatmap-hours .h-cell span { display: none; }
+      .topnav-title { max-width: 9.5rem; overflow: hidden; text-overflow: ellipsis; }
+    }
+
+    @media (max-width: 540px) {
+      table { font-size: 0.8rem; min-width: 36rem; }
+      th, td { padding: 0.55rem 0.65rem; }
+      th:first-child, td:first-child { padding-left: 0; }
+      th:last-child, td:last-child { padding-right: 0; }
+      td:first-child { overflow-wrap: normal; }
+    }
+
+    @media print {
+      .topnav, .skip { display: none; }
+      body { background: #fff; }
+      section { break-inside: avoid; }
+      html { scroll-padding-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <nav class="topnav" aria-label="Secciones">
+    <div class="wrap topnav-inner">
+      <a class="topnav-title" href="#inicio">Tráfico del sitio público</a>
+      <div class="toc">
+        <a href="#alcance">Alcance</a>
+        <a href="#comparacion">Qué mejoró y qué empeoró</a>
+        <a href="#tendencia">Tendencia diaria</a>
+        <a href="#momentos">Tres momentos de la semana</a>
+        <a href="#dias">Días y horas</a>
+        <a href="#rutas">Rutas más visitadas</a>
+        <a href="#eventos">Eventos clave y canales</a>
+        <a href="#hipotesis">Hipótesis y drivers</a>
+        <a href="#recomendaciones">Recomendaciones</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero wrap" id="inicio">
+    <hr class="hero-rule">
+    <h1>Tráfico del sitio público</h1>
+    <p class="hero-period">2 sep–30 nov 2026</p>
+    <p class="lede">En 90 días el sitio tuvo 500.961 vistas. El home y el flujo de contratación rinden entre semana, en horario laboral; vitrinear planes se reparte casi parejo todos los días.</p>
+  </header>
+
+  <main id="contenido">
+    <section id="alcance">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-index">01</p>
+          <h2>Alcance</h2>
+        </div>
+        <dl class="props">
+          <div><dt>Período</dt><dd>2 sep 2026 – 30 nov 2026 (90 días; el 30 nov es parcial)</dd></div>
+          <div><dt>Fuente</dt><dd>API de GA4, con ruta de página, fecha, día de la semana, hora, dispositivo y canal</dd></div>
+          <div><dt>Vistas</dt><dd>500.961 (unas 5.609 por día, en promedio, en los 89 días completos)</dd></div>
+          <div><dt>Sesiones</dt><dd>327.702</dd></div>
+          <div><dt>Eventos clave</dt><dd>6.189 (varios se disparan en pares; no son 6.189 leads únicos)</dd></div>
+        </dl>
+        <p class="prose">Este informe agrupa por ruta y por dominio. En el home público (/) el título ya no dice «Simula tu plan»: aparece «Cobertura en salud de primer nivel» (76.595 vistas) y «Home» (35.988). Ese título quedó en simula-tu-plan.somosesencial.cl (128.944 vistas). Los usuarios de cada fila no se pueden sumar entre páginas ni entre días. El 30 nov entra como día parcial: a las 15:50 (hora de Chile) lleva 1.880 vistas, y GA4 puede tener retraso.</p>
+        <p class="prose">Hay tráfico que no es del sitio público en producción: cert.somosesencial.cl (414 vistas), rutas de administración (Sitefinity) y de prueba, y 5 vistas desde 127.0.0.1. También entran, en menor volumen, www.alemanaseguros.cl y www.clinicaalemana.cl. En el subdominio del simulador se registraron 128.931 vistas y 0 eventos clave: es un hueco de medición, no una ausencia de conversiones.</p>
+      </div>
+    </section>
+
+    <section id="comparacion">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-index">02</p>
+          <div>
+            <h2>Qué mejoró y qué empeoró</h2>
+            <p class="sec-caption">28 días recientes (3 nov–30 nov) frente a los 28 anteriores (6 oct–2 nov). El 30 nov es parcial. Las cifras de sitio son totales de la API. El detalle por ruta cubre las páginas de más tráfico.</p>
+          </div>
+        </div>
+        <p class="prose">En el último mes el tráfico y las conversiones volvieron a subir con fuerza, después de un octubre flojo. El tiempo por usuario se mantuvo (42 s a 43 s): llega más gente nueva, y esta vez no se queda menos. El 30 nov, todavía incompleto, resta un poco al tramo reciente.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Métrica</th>
+                <th class="num">6 oct–2 nov</th>
+                <th class="num">3 nov–30 nov</th>
+                <th class="num">Cambio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Vistas</td><td class="num">119.590</td><td class="num">183.950</td><td class="num delta-up">+53,8%</td></tr>
+              <tr><td>Usuarios activos</td><td class="num">55.701</td><td class="num">82.482</td><td class="num delta-up">+48,1%</td></tr>
+              <tr><td>Usuarios nuevos</td><td class="num">45.649</td><td class="num">73.862</td><td class="num delta-up">+61,8%</td></tr>
+              <tr><td>Sesiones</td><td class="num">84.646</td><td class="num">111.418</td><td class="num delta-up">+31,6%</td></tr>
+              <tr><td>Eventos clave</td><td class="num">1.507</td><td class="num">2.918</td><td class="num delta-up">+93,6%</td></tr>
+              <tr><td>Tiempo medio por usuario</td><td class="num">42 s</td><td class="num">43 s</td><td class="num delta-up">+3,4%</td></tr>
+              <tr><td>Tasa de engagement</td><td class="num">40,6%</td><td class="num">40,7%</td><td class="num delta-up">+0,1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Sección (por ruta)</th>
+                <th class="num">28 días previos</th>
+                <th class="num">Últimos 28</th>
+                <th class="num">Cambio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Cuidarte / Haz tu cambio</td><td class="num">8.913</td><td class="num">37.101</td><td class="num delta-up">+316%</td></tr>
+              <tr><td>Flujo de simulación y contratación</td><td class="num">20.411</td><td class="num">51.525</td><td class="num delta-up">+152%</td></tr>
+              <tr><td>Subhome /planes-de-salud</td><td class="num">1.950</td><td class="num">2.308</td><td class="num delta-up">+18%</td></tr>
+              <tr><td>Chequeos y preventivos</td><td class="num">1.721</td><td class="num">1.317</td><td class="num delta-down">−23%</td></tr>
+              <tr><td>Centro Sur</td><td class="num">2.738</td><td class="num">2.129</td><td class="num delta-down">−22%</td></tr>
+              <tr><td>Home /</td><td class="num">35.229</td><td class="num">34.737</td><td class="num delta-down">−1%</td></tr>
+              <tr><td>Campaña Lo que decides hoy</td><td class="num">15.041</td><td class="num">19.881</td><td class="num delta-up">+32%</td></tr>
+              <tr><td>Alemana Integral</td><td class="num">9.416</td><td class="num">5.821</td><td class="num delta-down">−38%</td></tr>
+              <tr><td>Planes Esencial</td><td class="num">1.309</td><td class="num">647</td><td class="num delta-down">−51%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="prose">Si se compara un tramo más largo (17 oct–30 nov frente al 2 sep–16 oct), las vistas bajan un poco (−1,1%) y el tiempo por usuario baja un 19,2%, pero los eventos clave suben un 65,7%. Ese recorte incluye el bajón de mediados de octubre, así que el mes reciente cuenta mejor la recuperación.</p>
+      </div>
+    </section>
+
+    <section id="tendencia">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-index">03</p>
+          <div>
+            <h2>Tendencia diaria</h2>
+            <p class="sec-caption">Vistas por día y, en punteado, eventos clave. Zona America/Santiago.</p>
+          </div>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-coral"><i></i>Vistas</span>
+          <span class="legend-dash"><i></i>Eventos clave</span>
+        </div>
+        <div class="chart" id="chart-trend" role="img" aria-label="Línea de vistas diarias y eventos clave entre el 2 de septiembre y el 30 de noviembre de 2026. El máximo de vistas es el 25 de noviembre, con 9.480 y 210 eventos clave. El mínimo es el 24 de octubre, con 1.568. El 30 de noviembre aparece como día parcial."></div>
+        <p class="prose">El 30 nov, un lunes, lleva 1.880 vistas a las 15:50 (hora de Chile); el día está incompleto y GA4 puede tener retraso. El 29 nov, un domingo, tuvo 4.015 vistas, en línea con un fin de semana. El máximo del período sigue siendo el 25 nov: 9.480 vistas y 210 eventos clave, el día con más conversiones medidas. La semana del 9 al 15 nov sigue siendo la más alta (53.820 vistas), con un salto de Cross-network (Demand Gen y similar) y de redes orgánicas.</p>
+        <p class="prose">Octubre recibió menos tráfico. El 12 oct, feriado, el home se comportó casi como un domingo (3.034 vistas; la búsqueda orgánica cayó). Del 19 al 25 oct el sitio tocó fondo: el 24 y el 25 oct fueron los días más bajos (1.568 y 1.642), por debajo de un fin de semana normal, y Cross-network se retrajo esa semana. En Fiestas Patrias (18–20 sep) el tráfico se aplanó cerca de 3.900 vistas cada día.</p>
+      </div>
+    </section>
+
+    <section id="momentos">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-index">04</p>
+          <div>
+            <h2>Tres momentos de la semana</h2>
+            <p class="sec-caption">Promedio de vistas por día y el peso de cada día en una semana tipo, 2 sep–29 nov 2026 (89 días completos). El lunes y el martes aparecen 12 veces; los demás, 13. El 30 nov, un lunes parcial, quedó fuera de estos promedios. Vitrinear reúne la subhome /planes-de-salud, las landings de planes y la nota «Lo que decides hoy se siente mañana». Simular reúne el flujo de simulación y contratación en su subdominio.</p>
+          </div>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-coral"><span class="swatch"></span>Home</span>
+          <span class="legend-aqua"><span class="swatch"></span>Vitrinear planes</span>
+          <span class="legend-purple"><span class="swatch"></span>Simular para contratar</span>
+        </div>
+        <div class="chart" id="chart-moments" role="img" aria-label="Peso de cada día de la semana en las vistas del home, de vitrinear planes y de simular para contratar. El home y la simulación se concentran de lunes a jueves. Vitrinear planes se reparte casi parejo."></div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Día</th>
+                <th class="num">Home</th>
+                <th class="num">%</th>
+                <th class="num">Vitrinear</th>
+                <th class="num">%</th>
+                <th class="num">Simular</th>
+                <th class="num">%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lunes</td><td class="num emph">1.751</td><td class="num">19,6%</td><td class="num">1.410</td><td class="num">15,1%</td><td class="num">1.802</td><td class="num">17,7%</td></tr>
+              <tr><td>Martes</td><td class="num emph">1.804</td><td class="num">20,2%</td><td class="num">1.386</td><td class="num">14,8%</td><td class="num">2.079</td><td class="num">20,4%</td></tr>
+              <tr><td>Miércoles</td><td class="num emph">1.691</td><td class="num">18,9%</td><td class="num">1.312</td><td class="num">14,0%</td><td class="num">1.973</td><td class="num">19,4%</td></tr>
+              <tr><td>Jueves</td><td class="num emph">1.564</td><td class="num">17,5%</td><td class="num">1.349</td><td class="num">14,4%</td><td class="num">1.795</td><td class="num">17,6%</td></tr>
+              <tr><td>Viernes</td><td class="num emph">1.187</td><td class="num">13,3%</td><td class="num">1.314</td><td class="num">14,0%</td><td class="num">1.480</td><td class="num">14,6%</td></tr>
+              <tr><td>Sábado</td><td class="num emph">472</td><td class="num">5,3%</td><td class="num">1.303</td><td class="num">13,9%</td><td class="num">589</td><td class="num">5,8%</td></tr>
+              <tr><td>Domingo</td><td class="num emph">476</td><td class="num">5,3%</td><td class="num">1.291</td><td class="num">13,8%</td><td class="num">452</td><td class="num">4,4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Momento</th>
+                <th>Mejor día</th>
+                <th>Peor día</th>
+                <th class="num">Lun–vie</th>
+                <th class="num">Fin de semana</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Home (/)</td><td>Martes, 1.804 vistas/día (20,2%)</td><td>Sábado, 472 (5,3%)</td><td class="num">89,4%</td><td class="num">10,6%</td></tr>
+              <tr><td>Vitrinear planes</td><td>Lunes, 1.410 (15,1%)</td><td>Domingo, 1.291 (13,8%)</td><td class="num">72,3%</td><td class="num">27,7%</td></tr>
+              <tr><td>Simular para contratar</td><td>Martes, 2.079 (20,4%)</td><td>Domingo, 452 (4,4%)</td><td class="num">89,8%</td><td class="num">10,2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="prose">El home y la simulación se concentran de lunes a jueves, con el martes como mejor día. Vitrinear planes se reparte casi parejo: cada jornada se lleva entre el 13,8% y el 15,1%. La nota de campaña «Lo que decides hoy» sí sube un poco el sábado (15,3% de su semana, 898 vistas/día) y el domingo (14,8%, 872); la subhome oficial y las landings, no.</p>
+        <p class="prose">Los eventos clave de Form Isapre - Éxito también bajan el fin de semana, pero menos que las vistas del flujo: el martes concentra el 16,7% de esos eventos de la semana y el domingo, el 10,8%. (Formulario de éxito de Cuidarte; FORM_exito_contacto y Envio_Form_contacto se disparan en pares, así que no se informan como conteos distintos.)</p>
+      </div>
+    </section>
+
+    <section id="dias">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-index">05</p>
+          <div>
+            <h2>Días y horas</h2>
+            <p class="sec-caption">En secciones, el valor es el promedio de vistas por ese día de la semana, con los 89 días completos (2 sep–29 nov). El lunes y el martes aparecen 12 veces; los demás, 13. El 30 nov quedó fuera de este promedio porque el día aún está incompleto. Las horas están en zona de Chile.</p>
+          </div>
+        </div>
+        <div class="callout">
+          <div>
+            <strong>Dos ritmos distintos</strong>
+            <p>El home y el flujo de contratación rinden de lunes a jueves, al mediodía. El fin de semana el tráfico total se reduce a la mitad y se mueve al celular. Vitrinear planes, en cambio, se mantiene casi igual todos los días; solo la nota de campaña y Centro Sur se marcan un poco más el sábado y el domingo.</p>
+          </div>
+        </div>
+        <div class="segmented" role="tablist" aria-label="Vista del mapa de calor">
+          <button type="button" role="tab" id="tab-secciones" aria-selected="true" aria-controls="heat-secciones" data-view="secciones">Secciones</button>
+          <button type="button" role="tab" id="tab-horas" aria-selected="false" aria-controls="heat-horas" data-view="horas">Hora del día</button>
+        </div>
+        <div id="heat-secciones" role="tabpanel" aria-labelledby="tab-secciones"></div>
+        <div id="heat-horas" role="tabpanel" aria-labelledby="tab-horas" hidden></div>
+        <div class="grid">
+          <div>
+            <div class="chart-legend"><span class="legend-sky"><span class="swatch"></span>Vistas desde un celular</span></div>
+            <div class="chart" id="chart-mobile" role="img" aria-label="Porcentaje de vistas que entra desde un celular: cerca del 51% a 52% de lunes a jueves, 59% el viernes, y 81% el sábado y el domingo."></div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Día</th>
+                  <th class="num">Vistas/día</th>
+                  <th class="num">Eventos clave/día</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Lunes</td><td class="num">6.845</td><td class="num">88</td></tr>
+                <tr><td>Martes</td><td class="num">7.273</td><td class="num">84</td></tr>
+                <tr><td>Miércoles</td><td class="num">6.859</td><td class="num">80</td></tr>
+                <tr><td>Jueves</td><td class="num">6.515</td><td class="num">80</td></tr>
+                <tr><td>Viernes</td><td class="num">5.458</td><td class="num">65</td></tr>
+                <tr><td>Sábado</td><td class="num">3.318</td><td class="num">45</td></tr>
+                <tr><td>Domingo</td><td class="num">3.215</td><td class="num">45</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="prose">El gráfico de columnas es la parte de las vistas que entra desde un celular. De lunes a jueves ronda la mitad; el fin de semana llega al 81%. Entre semana el pico es al mediodía (12 h). El sábado el tráfico se reparte entre el final de la mañana y la tarde (el máximo es a las 11 h; a las 18 h sigue alto). El domingo el pico está a las 21 h.</p>
+      </div>
+    </section>
+
+    <section id="rutas">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-index">06</p>
+          <div>
+            <h2>Rutas más visitadas</h2>
+            <p class="sec-caption">90 días, agrupado por ruta y dominio. El home público / acumula los títulos «Cobertura en salud de primer nivel» y «Home». «Simula tu plan» quedó en el subdominio del simulador.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Ruta</th>
+                <th class="num">Vistas</th>
+                <th>Qué es</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>/</td><td class="num">113.166</td><td>Home público (www.somosesencial.cl)</td></tr>
+              <tr><td>simula-tu-plan.somosesencial.cl (todas las rutas)</td><td class="num">128.931</td><td>Simulación y contratación, en su subdominio</td></tr>
+              <tr><td>/noticias/lo-que-decides-hoy-se-siente-manana</td><td class="num">74.889</td><td>Campaña de planes, no la subhome oficial</td></tr>
+              <tr><td>/cuidarte-es-esencial</td><td class="num">58.918</td><td>Cuidarte y Haz tu cambio, misma ruta</td></tr>
+              <tr><td>/planes-de-salud/planes-alemana-integral y /alemana-integral</td><td class="num">24.915</td><td>Landing Alemana Integral</td></tr>
+              <tr><td>/blog/…/sucursal-virtual-…</td><td class="num">10.781</td><td>Artículo de Sucursal Virtual</td></tr>
+              <tr><td>/planes-de-salud</td><td class="num">6.662</td><td>Subhome oficial de planes</td></tr>
+              <tr><td>/planes-de-salud/planes-esencial-centro-sur</td><td class="num">4.915</td><td>Landing Centro Sur</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="prose">La subhome oficial /planes-de-salud tiene 6.662 vistas. Casi todo el tráfico de planes que no entra por las landings sigue llegando por la URL de noticias «Lo que decides hoy se siente mañana» (74.889 vistas).</p>
+      </div>
+    </section>
+
+    <section id="eventos">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-index">07</p>
+          <div>
+            <h2>Eventos clave y canales</h2>
+            <p class="sec-caption">Los 6.189 eventos clave del período. FORM_exito_contacto y Envio_Form_contacto se disparan casi juntos (1.761 y 1.756); exitocuidarte y cuidarte_gracias, también (927 y 800). No hay que sumarlos como contrataciones distintas. En los últimos 28 días, exitocuidarte y cuidarte_gracias no registran disparos: la conversión medida de ese tramo pasa por FORM_exito_contacto y Envio_Form_contacto (1.425 cada uno).</p>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="pie-block">
+            <div class="chart" id="chart-pie" role="img" aria-label="Distribución de 6.189 eventos clave: Paid Search 2.755, Cross-network 1.724, Organic Search 794, Referral, Direct y otros 916."></div>
+            <ul class="pie-legend" id="pie-legend"></ul>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Campaña</th>
+                  <th class="num">Sesiones</th>
+                  <th class="num">Eventos clave</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Search - Esencial - AON</td><td class="num">9.957</td><td class="num">1.541</td></tr>
+                <tr><td>PMAX - Multiprestador - AON</td><td class="num">15.127</td><td class="num">1.389</td></tr>
+                <tr><td>Search - Genérica - AON</td><td class="num">5.108</td><td class="num">713</td></tr>
+                <tr><td>Search - Competencia - AON</td><td class="num">3.997</td><td class="num">460</td></tr>
+                <tr><td>Search - Alemana Integral PAI</td><td class="num">8.071</td><td class="num">71</td></tr>
+                <tr><td>Demand Gen - Tráfico - AON</td><td class="num">51.814</td><td class="num">5</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="prose">Paid Search concentra 2.755 eventos clave con 30.752 sesiones. Demand Gen - Tráfico - AON trae 51.814 sesiones y apenas 5 eventos clave: mucha visita, casi ninguna conversión medida. La variante Demand Gen - Tráfico - PAI, en cambio, deja 142 eventos clave en 12.178 sesiones. El evento conv_simulador se disparó 11.365 veces (6.345 usuarios), pero no está marcado como evento clave. En el subdominio del simulador no se registra ningún evento clave. alemanaintegral_exito suma 571 eventos; exitocuidarte, 927, y cuidarte_gracias, 800.</p>
+      </div>
+    </section>
+
+    <section id="hipotesis">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-index">08</p>
+          <div>
+            <h2>Hipótesis y drivers</h2>
+            <p class="sec-caption">Son hipótesis. Cada una indica el dato que la sostiene.</p>
+          </div>
+        </div>
+        <ol class="hypotheses">
+          <li>
+            <div>
+              <p class="lead">Hay un modo laboral y un modo de vitrineo, y no ocurren en las mismas páginas.</p>
+              <p class="support">el flujo de simulación y contratación deja el 89,8% de sus vistas de lunes a viernes; el martes promedia 2.079 vistas y el domingo, 452 (el 4,4% de su semana). El home sigue una curva parecida (89,4% entre semana; martes 1.804, sábado 472). Vitrinear planes, sumando subhome, landings y la nota de campaña, se reparte casi parejo (entre el 13,8% y el 15,1% cada día). Lo que sí sube el fin de semana es la nota «Lo que decides hoy» (sábado 15,3%, 898 vistas/día) y Centro Sur, cuyo mejor día se reparte entre el lunes y el domingo.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p class="lead">El fin de semana la visita ocurre sobre todo en el celular, a la tarde y a la noche.</p>
+              <p class="support">el sábado el 81% de las vistas es móvil (el lunes, 52%). El pico semanal es a las 12 h. El sábado el tráfico se reparte entre el final de la mañana y la tarde; el domingo el pico está a las 21 h.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p class="lead">La contratación medida la empujan Search y PMAX, no la campaña de tráfico de Demand Gen.</p>
+              <p class="support">Search - Esencial - AON produce 1.541 eventos clave en 9.957 sesiones. PMAX - Multiprestador - AON, 1.389 en 15.127. Demand Gen - Tráfico - AON trae 51.814 sesiones y 5 eventos clave. Paid Search, en conjunto, aporta 2.755 de los 6.189 eventos clave.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p class="lead">Cuidarte / Haz tu cambio es el embudo que más creció, y el formulario de éxito concentra la conversión.</p>
+              <p class="support">esa ruta subió de 8.913 a 37.101 vistas en 28 días (+316%). /cuidarte-es-esencial/form-isapre-exito pasó de 572 a 1.428 vistas. En 90 días, exitocuidarte suma 927 eventos y FORM_exito_contacto, 1.761. En los últimos 28 días, exitocuidarte y cuidarte_gracias no se dispararon; la conversión medida de ese tramo pasa por FORM_exito_contacto y Envio_Form_contacto (1.425 cada uno). Alemana Integral bajó un 38% en vistas y un 61% en eventos clave (alemanaintegral_exito, de 174 a 54) en el mismo recorte de 28 días.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p class="lead">«Simula tu plan» ya no está en el home público; quedó en el subdominio del simulador.</p>
+              <p class="support">en el home público, / se titula «Cobertura en salud de primer nivel» (76.595 vistas) o «Home» (35.988). El título «Simula tu plan» se concentra en simula-tu-plan.somosesencial.cl (128.944 vistas). El flujo de simulación y contratación, por ese subdominio, suma 128.931 vistas y el 89,8% de su tráfico es entre semana. En ese dominio no se registra ningún evento clave.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="recomendaciones">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-index">09</p>
+          <h2>Recomendaciones</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <div>
+              <h3>Unificar títulos, sobre todo en el home</h3>
+              <p>En el home público el título ya no dice «Simula tu plan»; conviene mantenerlo así. En el subdominio del simulador ese título cubre todas las rutas, y está bien que no se mezcle con el home. Los informes tienen que seguir agrupando por dominio y por ruta, no solo por título.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Marcar conv_simulador como evento clave</h3>
+              <p>Ya se dispara 11.365 veces y describe mejor el paso de consideración en el simulador. Hoy no entra en los 6.189 eventos clave, y el subdominio del simulador aparece con 0 eventos clave.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Revisar Demand Gen - Tráfico - AON frente a Search y PMAX</h3>
+              <p>Demand Gen - Tráfico - AON trae mucho volumen y casi no deja eventos clave (51.814 sesiones y 5 conversiones medidas). Search Esencial y PMAX Multiprestador sí convierten. La variante Demand Gen - Tráfico - PAI deja 142 eventos clave en 12.178 sesiones: la diferencia puede ser de destino, de medición o de calidad de la visita.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Pensar el fin de semana y la semana como dos momentos</h3>
+              <p>De lunes a jueves, a mediodía, la gente entra al home y al flujo de contratación. Vitrinear planes ocurre todos los días por igual; el sábado y el domingo, en el celular, pesa más la nota de campaña. El mensaje y el destino no tienen por qué ser los mismos.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      GA4 Data API · Cuenta Esencial · Propiedad Sitio Público | GA4 | Prod (303792551) · 2 sep 2026–30 nov 2026 · zona America/Santiago · El 30 nov es un día parcial (datos hasta las 15:50, hora de Chile; GA4 puede tener retraso).
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    const NS = "http://www.w3.org/2000/svg";
+    const C = {
+      slate: "#0f202b",
+      coral: "#ff585c",
+      coralDeep: "#d2353f",
+      aqua: "#1aa9a4",
+      purple: "#6f5aa8",
+      pink: "#e06b8a",
+      sky: "#3b90c0",
+      line: "rgba(15, 32, 43, 0.12)",
+      faint: "rgba(15, 32, 43, 0.42)",
+      muted: "rgba(15, 32, 43, 0.62)",
+      heatEmpty: "#efebe4",
+    };
+
+    const dailyViews = [6449, 6253, 5246, 3160, 2877, 7968, 8210, 7876, 7920, 6258, 3710, 3653, 7833, 7507, 6736, 5545, 3936, 3937, 3936, 7374, 7020, 6997, 6936, 5574, 3111, 3088, 7975, 8714, 9121, 5852, 5101, 2972, 2611, 5965, 5891, 5483, 5309, 4594, 2523, 2388, 3034, 6589, 6280, 6827, 5587, 2982, 2972, 5742, 6318, 4415, 3868, 3217, 1568, 1642, 4200, 4061, 4005, 5195, 3854, 2032, 2540, 6474, 7105, 6205, 6535, 5554, 3122, 3032, 8939, 9184, 8705, 8752, 7284, 5285, 5671, 8169, 8019, 7417, 7814, 7254, 3600, 3370, 8470, 8660, 9480, 7890, 7489, 5128, 4015, 1880];
+    const dailyKeyEvents = [60, 75, 50, 27, 44, 76, 83, 50, 83, 48, 18, 31, 50, 40, 77, 24, 12, 22, 17, 87, 75, 84, 65, 42, 41, 25, 89, 61, 79, 64, 36, 20, 29, 80, 62, 50, 80, 52, 20, 21, 39, 72, 34, 67, 68, 26, 26, 61, 42, 25, 12, 28, 11, 22, 78, 86, 90, 131, 106, 31, 54, 113, 112, 87, 96, 106, 75, 46, 115, 126, 108, 130, 47, 80, 94, 134, 118, 80, 142, 156, 138, 116, 136, 132, 210, 76, 92, 70, 62, 34];
+    const dayLabels = ["2/9", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "22/9", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "13/10", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "3/11", "", "", "", "", "", "", "", "", "", "", "", "15/11", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "30/11"];
+
+    function fmtInt(n) {
+      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+    function fmtPct(n) {
+      return n.toFixed(1).replace(".", ",") + "%";
+    }
+    function el(name, attrs, text) {
+      const node = document.createElementNS(NS, name);
+      if (attrs) {
+        Object.keys(attrs).forEach(function (k) {
+          if (attrs[k] !== undefined && attrs[k] !== null) node.setAttribute(k, String(attrs[k]));
+        });
+      }
+      if (text != null) node.textContent = text;
+      return node;
+    }
+    function clear(node) {
+      while (node.firstChild) node.removeChild(node.firstChild);
+    }
+    function widthOf(node) {
+      return Math.max(node.clientWidth, 320);
+    }
+
+    function drawTrend(container) {
+      clear(container);
+      const w = widthOf(container);
+      const h = w < 640 ? 300 : 380;
+      const pad = { t: 28, r: 44, b: 36, l: 52 };
+      if (w < 640) { pad.l = 40; pad.r = 36; }
+      const iw = w - pad.l - pad.r;
+      const ih = h - pad.t - pad.b;
+      const viewCeil = 10000;
+      const evCeil = 250;
+      const n = dailyViews.length;
+      const x = function (i) { return pad.l + (i / (n - 1)) * iw; };
+      const yV = function (v) { return pad.t + ih - (v / viewCeil) * ih; };
+      const yE = function (v) { return pad.t + ih - (v / evCeil) * ih; };
+
+      const svg = el("svg", { viewBox: "0 0 " + w + " " + h, width: w, height: h, role: "presentation" });
+      svg.appendChild(el("desc", {}, "Vistas diarias y eventos clave del 2 de septiembre al 30 de noviembre de 2026. El 30 de noviembre es un día parcial."));
+
+      const ticks = [0, 2500, 5000, 7500, 10000];
+      ticks.forEach(function (t) {
+        const y = yV(t);
+        svg.appendChild(el("line", { x1: pad.l, x2: pad.l + iw, y1: y, y2: y, stroke: C.line, "stroke-width": 1 }));
+        svg.appendChild(el("text", { x: pad.l - 8, y: y + 3, "text-anchor": "end", fill: C.faint, "font-family": "Noto Sans, system-ui, sans-serif", "font-size": 10 }, fmtInt(t)));
+      });
+      [0, 50, 100, 150, 200, 250].forEach(function (t) {
+        const y = yE(t);
+        svg.appendChild(el("text", { x: pad.l + iw + 8, y: y + 3, "text-anchor": "start", fill: C.faint, "font-family": "Noto Sans, system-ui, sans-serif", "font-size": 10 }, String(t)));
+      });
+
+      dayLabels.forEach(function (label, i) {
+        if (!label) return;
+        const xx = x(i);
+        svg.appendChild(el("text", { x: xx, y: h - 10, "text-anchor": i === 0 ? "start" : i === dayLabels.length - 1 ? "end" : "middle", fill: C.faint, "font-family": "Noto Sans, system-ui, sans-serif", "font-size": 10 }, label));
+      });
+
+      const area = dailyViews.map(function (v, i) { return x(i) + "," + yV(v); }).join(" ");
+      const areaClose = x(n - 1) + "," + yV(0) + " " + x(0) + "," + yV(0);
+      const gradId = "viewFill";
+      const defs = el("defs");
+      const grad = el("linearGradient", { id: gradId, x1: "0", y1: "0", x2: "0", y2: "1" });
+      grad.appendChild(el("stop", { offset: "0%", "stop-color": C.coral, "stop-opacity": "0.22" }));
+      grad.appendChild(el("stop", { offset: "100%", "stop-color": C.coral, "stop-opacity": "0.02" }));
+      defs.appendChild(grad);
+      svg.appendChild(defs);
+      svg.appendChild(el("polygon", { points: area + " " + areaClose, fill: "url(#" + gradId + ")", stroke: "none" }));
+      svg.appendChild(el("polyline", { points: area, fill: "none", stroke: C.coral, "stroke-width": 1.6, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+
+      const evLine = dailyKeyEvents.map(function (v, i) { return x(i) + "," + yE(v); }).join(" ");
+      svg.appendChild(el("polyline", { points: evLine, fill: "none", stroke: C.purple, "stroke-width": 1.25, "stroke-dasharray": "3 3.5", "stroke-linejoin": "round", "stroke-linecap": "round" }));
+
+      const anns = [
+        { at: 40, label: "12 oct, feriado", value: 3034, side: "above" },
+        { at: 52, label: "24 oct, mínimo", value: 1568, side: "above" },
+        { at: 84, label: "25 nov, 9.480 vistas", value: 9480, side: "below" },
+        { at: 89, label: "30 nov, parcial", value: 1880, side: "above" },
+      ];
+      anns.forEach(function (a) {
+        const xx = x(a.at);
+        const yy = yV(a.value);
+        svg.appendChild(el("circle", { cx: xx, cy: yy, r: 3.2, fill: "#fcfaf7", stroke: C.coralDeep, "stroke-width": 1.5 }));
+        const labelY = a.side === "below" ? yy + 16 : yy - 12;
+        const anchor = xx > pad.l + iw * 0.82 ? "end" : xx < pad.l + iw * 0.18 ? "start" : "middle";
+        svg.appendChild(el("text", { x: xx, y: labelY, "text-anchor": anchor, fill: C.slate, "font-family": "Overpass, Noto Sans, sans-serif", "font-size": 10.5, "font-weight": 600 }, a.label));
+      });
+
+      container.appendChild(svg);
+    }
+
+    function drawMoments(container) {
+      clear(container);
+      const w = widthOf(container);
+      const h = w < 640 ? 280 : 320;
+      const pad = { t: 16, r: 12, b: 32, l: 40 };
+      const iw = w - pad.l - pad.r;
+      const ih = h - pad.t - pad.b;
+      const labels = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+      const series = [
+        { name: "Home", color: C.coral, values: [19.6, 20.2, 18.9, 17.5, 13.3, 5.3, 5.3] },
+        { name: "Vitrinear planes", color: C.aqua, values: [15.1, 14.8, 14.0, 14.4, 14.0, 13.9, 13.8] },
+        { name: "Simular para contratar", color: C.purple, values: [17.7, 20.4, 19.4, 17.6, 14.6, 5.8, 4.4] },
+      ];
+      const ceiling = 22;
+      const groups = labels.length;
+      const groupW = iw / groups;
+      const barGap = 3;
+      const barW = Math.min(18, (groupW - 20) / series.length - barGap);
+
+      const svg = el("svg", { viewBox: "0 0 " + w + " " + h, width: w, height: h, role: "presentation" });
+      [0, 5, 10, 15, 20].forEach(function (t) {
+        const y = pad.t + ih - (t / ceiling) * ih;
+        svg.appendChild(el("line", { x1: pad.l, x2: pad.l + iw, y1: y, y2: y, stroke: C.line, "stroke-width": 1 }));
+        svg.appendChild(el("text", { x: pad.l - 8, y: y + 3, "text-anchor": "end", fill: C.faint, "font-family": "Noto Sans, system-ui, sans-serif", "font-size": 10 }, t + "%"));
+      });
+      labels.forEach(function (lab, i) {
+        const gx = pad.l + groupW * i + groupW / 2;
+        svg.appendChild(el("text", { x: gx, y: h - 10, "text-anchor": "middle", fill: C.faint, "font-family": "Noto Sans, system-ui, sans-serif", "font-size": 11 }, lab));
+        const cluster = series.length * barW + (series.length - 1) * barGap;
+        const start = gx - cluster / 2;
+        series.forEach(function (s, si) {
+          const val = s.values[i];
+          const bh = (val / ceiling) * ih;
+          const x = start + si * (barW + barGap);
+          const y = pad.t + ih - bh;
+          svg.appendChild(el("rect", { x: x, y: y, width: barW, height: Math.max(bh, 0), fill: s.color, title: s.name + ": " + fmtPct(val) }));
+        });
+      });
+      container.appendChild(svg);
+    }
+
+    function drawMobile(container) {
+      clear(container);
+      const w = widthOf(container);
+      const h = 260;
+      const pad = { t: 24, r: 8, b: 32, l: 8 };
+      const iw = w - pad.l - pad.r;
+      const ih = h - pad.t - pad.b;
+      const points = [
+        { label: "Lun", value: 51.8, display: "52%" },
+        { label: "Mar", value: 50.8, display: "51%" },
+        { label: "Mié", value: 51.9, display: "52%" },
+        { label: "Jue", value: 51.9, display: "52%" },
+        { label: "Vie", value: 58.6, display: "59%" },
+        { label: "Sáb", value: 80.6, display: "81%" },
+        { label: "Dom", value: 81.1, display: "81%" },
+      ];
+      const ceiling = 100;
+      const svg = el("svg", { viewBox: "0 0 " + w + " " + h, width: w, height: h, role: "presentation" });
+      [0, 50, 100].forEach(function (t) {
+        const y = pad.t + ih - (t / ceiling) * ih;
+        svg.appendChild(el("line", { x1: pad.l, x2: pad.l + iw, y1: y, y2: y, stroke: C.line, "stroke-width": 1 }));
+      });
+      const slot = iw / points.length;
+      const barW = Math.min(36, slot * 0.5);
+      points.forEach(function (p, i) {
+        const cx = pad.l + slot * i + slot / 2;
+        const bh = (p.value / ceiling) * ih;
+        const y = pad.t + ih - bh;
+        const weekend = i >= 5;
+        svg.appendChild(el("rect", { x: cx - barW / 2, y: y, width: barW, height: bh, fill: weekend ? C.coral : C.sky }));
+        svg.appendChild(el("text", { x: cx, y: y - 6, "text-anchor": "middle", fill: C.slate, "font-family": "Overpass, sans-serif", "font-size": 10, "font-weight": 600 }, p.display));
+        svg.appendChild(el("text", { x: cx, y: h - 10, "text-anchor": "middle", fill: C.faint, "font-family": "Noto Sans, system-ui, sans-serif", "font-size": 11 }, p.label));
+      });
+      container.appendChild(svg);
+    }
+
+    function drawPie(container, legend) {
+      clear(container);
+      clear(legend);
+      const parts = [
+        { label: "Paid Search", value: 2755, display: "2.755", color: C.coral },
+        { label: "Cross-network", value: 1724, display: "1.724", color: C.purple },
+        { label: "Organic Search", value: 794, display: "794", color: C.aqua },
+        { label: "Referral, Direct y otros", value: 916, display: "916", color: C.sky },
+      ];
+      const total = 6189;
+      const w = Math.min(widthOf(container), 360);
+      const h = w;
+      const cx = w / 2;
+      const cy = h / 2;
+      const r = w * 0.36;
+      const rInner = r * 0.62;
+      const svg = el("svg", { viewBox: "0 0 " + w + " " + h, width: w, height: h, role: "presentation" });
+      let angle = -Math.PI / 2;
+      function pt(rad, a) { return [cx + rad * Math.cos(a), cy + rad * Math.sin(a)]; }
+      function arc(r1, r2, a0, a1) {
+        const large = a1 - a0 > Math.PI ? 1 : 0;
+        const p1 = pt(r1, a0), p2 = pt(r1, a1), p3 = pt(r2, a1), p4 = pt(r2, a0);
+        return "M" + p1[0] + " " + p1[1] + " A" + r1 + " " + r1 + " 0 " + large + " 1 " + p2[0] + " " + p2[1] + " L" + p3[0] + " " + p3[1] + " A" + r2 + " " + r2 + " 0 " + large + " 0 " + p4[0] + " " + p4[1] + " Z";
+      }
+      parts.forEach(function (p) {
+        const slice = (p.value / total) * Math.PI * 2;
+        svg.appendChild(el("path", { d: arc(r, rInner, angle, angle + slice - 0.006), fill: p.color }));
+        angle += slice;
+      });
+      svg.appendChild(el("text", { x: cx, y: cy - 4, "text-anchor": "middle", fill: C.slate, "font-family": "Overpass, sans-serif", "font-size": 22, "font-weight": 600 }, "6.189"));
+      svg.appendChild(el("text", { x: cx, y: cy + 16, "text-anchor": "middle", fill: C.faint, "font-family": "Noto Sans, system-ui, sans-serif", "font-size": 11 }, "eventos clave"));
+      container.appendChild(svg);
+
+      parts.forEach(function (p) {
+        const li = document.createElement("li");
+        const dot = document.createElement("span");
+        dot.className = "dot";
+        dot.style.background = p.color;
+        const name = document.createElement("span");
+        name.textContent = p.label;
+        const val = document.createElement("span");
+        val.className = "val";
+        val.textContent = p.display;
+        li.appendChild(dot);
+        li.appendChild(name);
+        li.appendChild(val);
+        legend.appendChild(li);
+      });
+    }
+
+    function luminance(hex) {
+      const n = parseInt(hex.slice(1), 16);
+      const r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+      const f = function (c) { return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    }
+    function mixHex(a, b, t) {
+      const pa = parseInt(a.slice(1), 16);
+      const pb = parseInt(b.slice(1), 16);
+      const ch = function (shift) {
+        const ca = (pa >> shift) & 255;
+        const cb = (pb >> shift) & 255;
+        return Math.round(ca + (cb - ca) * t);
+      };
+      const r = ch(16), g = ch(8), bl = ch(0);
+      return "#" + ((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1);
+    }
+    function heatColor(t) {
+      if (t <= 0) return C.heatEmpty;
+      if (t < 0.5) return mixHex(C.heatEmpty, C.coral, t / 0.5 * 0.75);
+      return mixHex(mixHex(C.heatEmpty, C.coral, 0.75), C.coralDeep, (t - 0.5) / 0.5);
+    }
+
+    function renderHeatmap(target, rows, cols, values, kind) {
+      clear(target);
+      const wrap = document.createElement("div");
+      wrap.className = "heatmap-wrap";
+      const grid = document.createElement("div");
+      grid.className = "heatmap heatmap-" + kind;
+      grid.appendChild(document.createElement("div"));
+      cols.forEach(function (c) {
+        const d = document.createElement("div");
+        d.className = "h-col";
+        d.textContent = c;
+        grid.appendChild(d);
+      });
+      let max = 0;
+      values.forEach(function (row) { row.forEach(function (v) { if (v > max) max = v; }); });
+      rows.forEach(function (r, ri) {
+        const lab = document.createElement("div");
+        lab.className = "h-row";
+        lab.textContent = r;
+        grid.appendChild(lab);
+        values[ri].forEach(function (v, ci) {
+          const cell = document.createElement("div");
+          cell.className = "h-cell";
+          const t = v / max;
+          const bg = heatColor(t);
+          cell.style.background = bg;
+          cell.style.color = luminance(bg) < 0.42 ? "#fff" : C.slate;
+          cell.title = r + ", " + cols[ci] + ": " + fmtInt(v);
+          const span = document.createElement("span");
+          span.textContent = fmtInt(v);
+          cell.appendChild(span);
+          grid.appendChild(cell);
+        });
+      });
+      wrap.appendChild(grid);
+      const legend = document.createElement("div");
+      legend.className = "h-legend";
+      legend.innerHTML = "<span>Menos</span><span class=\"h-scale\"></span><span>Más</span>";
+      target.appendChild(wrap);
+      target.appendChild(legend);
+    }
+
+    const heatSec = {
+      rows: ["Home", "Flujo de simulación", "Campaña Lo que decides hoy", "Cuidarte / Haz tu cambio", "Alemana Integral", "Subhome de planes", "Centro Sur", "Sucursal virtual", "Ayuda, GES y FAQ"],
+      cols: ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
+      values: [
+        [1751, 1804, 1691, 1564, 1187, 472, 476],
+        [1802, 2079, 1973, 1795, 1480, 589, 452],
+        [825, 790, 811, 843, 843, 898, 872],
+        [783, 786, 714, 683, 658, 580, 626],
+        [317, 319, 275, 293, 277, 239, 243],
+        [90, 94, 79, 75, 73, 57, 59],
+        [71, 60, 47, 42, 46, 60, 71],
+        [199, 192, 175, 131, 117, 54, 61],
+        [269, 300, 270, 239, 197, 57, 51]
+      ],
+    };
+    const heatHours = {
+      rows: ["0h", "1h", "2h", "3h", "4h", "5h", "6h", "7h", "8h", "9h", "10h", "11h", "12h", "13h", "14h", "15h", "16h", "17h", "18h", "19h", "20h", "21h", "22h", "23h"],
+      cols: ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
+      values: [
+        [1221, 1575, 1532, 1671, 1755, 1526, 1501],
+        [755, 787, 942, 896, 830, 820, 942],
+        [351, 546, 461, 874, 454, 477, 559],
+        [229, 353, 328, 466, 288, 354, 340],
+        [253, 410, 403, 321, 244, 274, 312],
+        [317, 366, 296, 349, 284, 299, 287],
+        [544, 632, 555, 635, 550, 456, 333],
+        [1122, 1308, 1519, 1417, 1150, 773, 584],
+        [2281, 2925, 3096, 3005, 2632, 1482, 1060],
+        [4607, 5029, 5020, 4971, 4448, 2166, 1619],
+        [5427, 6219, 5865, 5696, 4995, 2554, 1946],
+        [6107, 6797, 6586, 6572, 5618, 2862, 2390],
+        [6370, 6868, 7040, 6716, 6149, 2812, 2375],
+        [5412, 5449, 5483, 5767, 5308, 2453, 2224],
+        [5168, 5853, 5738, 5793, 4642, 2195, 2093],
+        [6104, 6675, 6235, 6274, 5001, 2215, 2034],
+        [6068, 6372, 6556, 6422, 4694, 2180, 2302],
+        [5610, 5857, 6145, 5339, 4189, 2467, 2346],
+        [4939, 5107, 4943, 4488, 3617, 2799, 2555],
+        [4360, 4306, 4700, 3937, 3211, 2344, 2550],
+        [4201, 3850, 4279, 3626, 3016, 2505, 2976],
+        [4312, 3775, 4216, 3423, 2784, 2379, 3026],
+        [3580, 3647, 4161, 3393, 2653, 2579, 2877],
+        [2727, 2572, 3070, 2645, 2436, 2159, 2564]
+      ],
+    };
+
+    function renderAllCharts() {
+      drawTrend(document.getElementById("chart-trend"));
+      drawMoments(document.getElementById("chart-moments"));
+      drawMobile(document.getElementById("chart-mobile"));
+      drawPie(document.getElementById("chart-pie"), document.getElementById("pie-legend"));
+    }
+
+    renderHeatmap(document.getElementById("heat-secciones"), heatSec.rows, heatSec.cols, heatSec.values, "sections");
+    renderHeatmap(document.getElementById("heat-horas"), heatHours.rows, heatHours.cols, heatHours.values, "hours");
+
+    const tabs = document.querySelectorAll(".segmented button");
+    const panelSec = document.getElementById("heat-secciones");
+    const panelHrs = document.getElementById("heat-horas");
+    tabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const view = btn.getAttribute("data-view");
+        tabs.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+        panelSec.hidden = view !== "secciones";
+        panelHrs.hidden = view !== "horas";
+      });
+    });
+
+    renderAllCharts();
+    let resizeTimer = 0;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(renderAllCharts, 120);
+    });
+  })();
+  </script>
+</body>
+</html>
